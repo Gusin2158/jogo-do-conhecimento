@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Quest - Desafio de Tecnologia</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    
+    <div class="game-container">
+        <!-- Tela inicial -->
+        <div class="start-screen" id="startScreen">
+            <div class="game-logo">⚡ TECH QUEST ⚡</div>
+            <div class="subtitle">DESAFIO DE CONHECIMENTO EM TI</div>
+            
+            <div class="level-grid">
+                <div class="level-card easy" onclick="initGame('easy')">
+                    <h3>🟢 FÁCIL</h3>
+                    <p>8 tecnologias básicas</p>
+                    <p>Perfeito para iniciantes</p>
+                </div>
+                <div class="level-card medium" onclick="initGame('medium')">
+                    <h3>🟡 MÉDIO</h3>
+                    <p>15 tecnologias variadas</p>
+                    <p>Desafio intermediário</p>
+                </div>
+                <div class="level-card hard" onclick="initGame('hard')">
+                    <h3>🔴 DIFÍCIL</h3>
+                    <p>27 tecnologias avançadas</p>
+                    <p>Só para experts!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela de jogo -->
+        <div class="game-screen" id="gameScreen">
+            <div class="game-header">
+                <div class="score-panel">
+                    <div class="score-box">
+                        <span class="score-label">PONTUAÇÃO</span>
+                        <span id="scoreDisplay">100</span>
+                    </div>
+                    <div class="score-box">
+                        <span class="score-label">RESTANTES</span>
+                        <span id="remainingDisplay">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-layout">
+                <!-- Categorias -->
+                <div class="categories-area">
+                    <div class="category-box" data-category="linguagens">
+                        <div class="category-title">💻 Linguagens</div>
+                        <div class="category-items"></div>
+                    </div>
+                    <div class="category-box" data-category="frameworks">
+                        <div class="category-title">🔧 Frameworks</div>
+                        <div class="category-items"></div>
+                    </div>
+                    <div class="category-box" data-category="relacional">
+                        <div class="category-title">📊 SQL</div>
+                        <div class="category-items"></div>
+                    </div>
+                    <div class="category-box" data-category="naoRelacional">
+                        <div class="category-title">🗄️ NoSQL</div>
+                        <div class="category-items"></div>
+                    </div>
+                </div>
+
+                <!-- Itens para arrastar -->
+                <div class="items-area">
+                    <div class="items-title">🎯 Arraste para Classificar</div>
+                    <div class="tech-items" id="techItems"></div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="game-btn btn-finish" onclick="finishGame()">🏆 Finalizar</button>
+                <button class="game-btn btn-reset" onclick="restartGame()">🔄 Reiniciar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
